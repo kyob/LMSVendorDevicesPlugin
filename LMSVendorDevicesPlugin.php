@@ -17,7 +17,7 @@ class LMSVendorDevicesPlugin extends LMSPlugin
     const PLUGIN_NAME = 'LMS Vendor Devices Plugin';
     const PLUGIN_DESCRIPTION = 'Lista urzadzen wedlug prefiksu OUI (producenta MAC).';
     const PLUGIN_AUTHOR = 'Lukasz Kopiszka <lukasz@alfa-system.pl>';
-    const PLUGIN_SOFTWARE_VERSION = '1.1.0';
+    const PLUGIN_SOFTWARE_VERSION = '1.1.1';
     const PLUGIN_DIRECTORY_NAME = 'LMSVendorDevicesPlugin';
 
     public function registerHandlers()

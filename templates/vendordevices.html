@@ -4,10 +4,9 @@
 {block name=module_content}
 <link rel="stylesheet" href="plugins/LMSVendorDevicesPlugin/templates/vendordevices.css?v={$vendordevices_asset_ver|escape}">
 
-<h1 class="vd-title">{trans("Vendor Devices (OUI)")}</h1>
-
-<div class="vd-box">
-    <h2>{trans("OUI flagged for replacement")}</h2>
+<div class="lms-ui-box vd-box">
+<div class="lms-ui-box-title">{trans("OUI flagged for replacement")}</div>
+<div class="lms-ui-box-content">
 
     {if $vendordevices_replace_entries|@count}
     <div class="vd-tbl-wrap">
@@ -59,8 +58,11 @@
         <button type="submit" class="vd-btn vd-btn-primary">{trans("Add")}</button>
     </form>
 </div>
+</div>
 
-<div class="vd-box">
+<div class="lms-ui-box vd-box">
+<div class="lms-ui-box-title">{trans("Vendor Devices (OUI)")}</div>
+<div class="lms-ui-box-content">
 <div class="vd-search">
     <label for="vendor-search"><strong>{trans("Search vendor")}:</strong></label>
     <input type="text" id="vendor-search" placeholder="{trans("Search vendor")}...">
@@ -128,6 +130,7 @@
 {if $vendordevices_has_replace}
 <p class="vd-muted"><span class="vd-warn">&#9888;</span> {trans("OUI flagged for replacement — device replacement recommended")}</p>
 {/if}
+</div>
 </div>
 
 <script>

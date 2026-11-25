@@ -4,9 +4,11 @@
 {block name=module_content}
 <link rel="stylesheet" href="plugins/LMSVendorDevicesPlugin/templates/vendordevices.css?v={$vendordevices_asset_ver|escape}">
 
-<a class="vd-back" href="?m=vendordevices">&larr; {trans("Back to OUI list")}</a>
+<div class="lms-ui-box vd-box">
+<div class="lms-ui-box-title">{trans("Devices for OUI")} <span class="vd-mono">{$vendordevices_current_oui|escape}</span> &mdash; {$vendordevices_current_vendor|escape}</div>
+<div class="lms-ui-box-content">
 
-<h1 class="vd-title">{trans("Devices for OUI")} <span class="vd-mono">{$vendordevices_current_oui|escape}</span> &mdash; {$vendordevices_current_vendor|escape}</h1>
+<a class="vd-back" href="?m=vendordevices">{trans("Back to OUI list")}</a>
 
 {if $vendordevices_is_replace}
 <div class="vd-alert">
@@ -15,7 +17,6 @@
 </div>
 {/if}
 
-<div class="vd-box">
 <table id="vendordevices-datatable" class="vd-tbl lms-ui-datatable"
     data-page-length="50"
     data-order='[[1,"asc"]]'
@@ -78,6 +79,8 @@
         {/foreach}
     </tbody>
 </table>
+
+</div>
 </div>
 
 {/block}

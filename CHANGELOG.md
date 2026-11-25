@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1] - 2026-11-25
+
+### Naprawiono
+- Widoki w kontenerze `lms-ui-box` (białe tło, tytuł) zamiast luźnych bloków wystających poza stronę.
+- Podwójna strzałka w linku „Powrót do listy OUI”.
+- Neutralne linki i pasek DataTables (beż motywu LMS zastąpiony szarością alfa-calm).
+
 ## [1.1.0] - 2026-11-25
 
 ### Zmieniono

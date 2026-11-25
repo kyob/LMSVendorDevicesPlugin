@@ -21,8 +21,12 @@
   --alfa-transition: .15s cubic-bezier(.4, 0, .2, 1);
 }
 
-/* Kontener: białe tło zamiast beżowego motywu LMS, ramka zamiast cienia */
-.vd-box { background: #ffffff !important; border: 1px solid #e5e5e5 !important; border: 1px solid var(--alfa-border) !important; border-radius: 8px; border-radius: var(--alfa-radius); margin: 0 0 16px; padding: 16px 20px; color: #0a0a0a; color: var(--alfa-text); font-size: 14px; }
+/* Kontener (jak iptv-box): lms-ui-box z białym tłem zamiast beżowego motywu LMS */
+.vd-box { background: #ffffff !important; border: 1px solid #e5e5e5 !important; border: 1px solid var(--alfa-border) !important; border-radius: 8px; border-radius: var(--alfa-radius); margin: 0 0 16px; box-sizing: border-box; max-width: 100%; overflow: hidden; color: #0a0a0a; color: var(--alfa-text); font-size: 14px; }
+.vd-box > .lms-ui-box-title { background: #f5f5f5 !important; color: #0a0a0a !important; border-bottom: 1px solid #e5e5e5 !important; font-weight: 600; padding: 8px 20px; }
+.vd-box .lms-ui-box-content { background: #ffffff !important; padding: 16px 20px; box-sizing: border-box; }
+.vd-box a { color: #0a0a0a; color: var(--alfa-text); text-decoration: underline; text-decoration-color: #a3a3a3; text-underline-offset: 2px; }
+.vd-box a:hover { text-decoration-color: currentColor; }
 .vd-box h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
 .vd-title { margin: 0 0 16px; font-size: 24px; font-weight: 600; }
 .vd-muted { color: #737373; color: var(--alfa-text-muted); font-size: 12px; }
@@ -62,8 +66,6 @@
 .vd-tbl .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vd-tbl .c { text-align: center; }
 .vd-tbl tfoot td { font-weight: 600; border-top: 1px solid #a3a3a3; border-top: 1px solid var(--alfa-ring); }
-.vd-tbl a { text-decoration: none; }
-.vd-tbl a:hover { text-decoration: underline; }
 .vd-tbl :focus-visible { outline: 2px solid #a3a3a3; outline: 2px solid var(--alfa-ring); outline-offset: 1px; }
 
 /* Grupy producentów: hover i zebra na całym wierszu, bez pastelowych teł */
@@ -91,8 +93,16 @@
 /* Alert: białe tło, ramka, lewa krawędź 8px w kolorze stanu */
 .vd-alert { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin: 0 0 16px; border-radius: 6px; border-radius: var(--alfa-radius-sm); border: 1px solid #e5e5e5; border: 1px solid var(--alfa-border); border-left: 8px solid #9a6d00; border-left: 8px solid var(--alfa-warning); background: #ffffff; background: var(--alfa-surface); }
 .vd-alert .ic { font-size: 20px; color: #9a6d00; color: var(--alfa-warning); }
-.vd-back { display: inline-block; margin: 0 0 12px; text-decoration: none; }
+.vd-back { display: inline-block; margin: 0 0 12px; }
 
 /* Karta noda: odznaka stanu urządzenia */
 .vd-node-flag { display: inline-block; padding: 2px 10px; border-radius: 6px; border: 1px solid #e5e5e5; border-left: 4px solid #9a6d00; background: #ffffff; color: #0a0a0a; font-weight: 600; font-size: 13px; }
 .vd-node-flag-note { display: block; margin-top: 4px; color: #737373; font-size: 12px; }
+
+/* DataTables (LMS): neutralne tło paska narzędzi, stopki i kontrolek zamiast beżu motywu */
+.vd-box .dataTables_wrapper, .vd-box .lms-ui-datatable-toolbar, .vd-box .dataTables_length, .vd-box .dataTables_filter, .vd-box .dataTables_info, .vd-box .dataTables_paginate, .vd-box .dataTables_empty { background: #f5f5f5 !important; background: var(--alfa-bg-panel) !important; color: #0a0a0a !important; color: var(--alfa-text) !important; border-color: #e5e5e5 !important; border-color: var(--alfa-border) !important; }
+.vd-box .dataTables_wrapper { background: #ffffff !important; background: var(--alfa-surface) !important; }
+.vd-box .dataTables_wrapper select, .vd-box .dataTables_wrapper input[type="search"], .vd-box .dataTables_wrapper input[type="text"] { background: #ffffff !important; border: 1px solid #e5e5e5 !important; border: 1px solid var(--alfa-border) !important; border-radius: 6px; color: #0a0a0a; color: var(--alfa-text); height: 28px; }
+.vd-box .dataTables_paginate a, .vd-box .dataTables_paginate .paginate_button { color: #0a0a0a !important; color: var(--alfa-text) !important; border-radius: 6px; }
+.vd-box .dataTables_paginate .current { background: #171717 !important; background: var(--alfa-primary) !important; color: #fafafa !important; color: var(--alfa-primary-text) !important; }
+.vd-box table.lms-ui-datatable th { background: #f5f5f5 !important; background: var(--alfa-bg-panel) !important; color: #0a0a0a !important; color: var(--alfa-text) !important; }
