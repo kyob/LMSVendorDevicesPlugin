@@ -116,3 +116,11 @@
 .vd-box table.lms-ui-datatable th { background: #f5f5f5 !important; background: var(--alfa-bg-panel) !important; color: #0a0a0a !important; color: var(--alfa-text) !important; text-align: left; }
 .vd-box table.lms-ui-datatable td { text-align: left; }
 .vd-box table.lms-ui-datatable td.lp, .vd-box table.lms-ui-datatable th.lp { text-align: right; }
+/* Wiersze DataTables: LMS koloruje tr/td beżem i dodaje czarną linię pod nagłówkiem */
+.vd-box table.lms-ui-datatable thead, .vd-box table.lms-ui-datatable thead tr { background: #f5f5f5 !important; background: var(--alfa-bg-panel) !important; border: 0 !important; }
+.vd-box table.lms-ui-datatable thead th { border: 0 !important; border-bottom: 1px solid #e5e5e5 !important; border-bottom: 1px solid var(--alfa-border) !important; }
+.vd-box table.lms-ui-datatable tbody tr { background: #ffffff !important; background: var(--alfa-surface) !important; }
+.vd-box table.lms-ui-datatable tbody tr:nth-child(even) { background: rgba(209, 209, 209, .5) !important; background: var(--alfa-hover) !important; }
+.vd-box table.lms-ui-datatable tbody tr:hover { background: #ededed !important; background: var(--alfa-surface-muted) !important; }
+.vd-box table.lms-ui-datatable tbody td { background: transparent !important; border-bottom: 1px solid #e5e5e5 !important; border-bottom: 1px solid var(--alfa-border) !important; }
+.vd-box table.lms-ui-datatable tbody tr:last-child td { border-bottom: 0 !important; }

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.3] - 2026-11-25
+
+### Naprawiono
+- Wiersze i nagłówek tabeli DataTables: białe tło, zebra i szare ramki zamiast beżu i czarnej linii LMS.
+
 ## [1.1.2] - 2026-11-25
 
 ### Naprawiono
