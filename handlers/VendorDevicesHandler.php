@@ -78,6 +78,7 @@ class VendorDevicesHandler
                 'oui'    => $mac_oui,
                 'vendor' => $vendor ? $vendor : $mac_oui,
                 'mac'    => $mac,
+                'asset_ver' => (int) @filemtime(__DIR__ . '/../templates/vendordevices.css'),
             );
         }
 

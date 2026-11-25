@@ -2,81 +2,79 @@
 {block name=title}::: LMS :{$layout.pagetitle|striphtml} :::{/block}
 
 {block name=module_content}
+<link rel="stylesheet" href="plugins/LMSVendorDevicesPlugin/templates/vendordevices.css?v={$vendordevices_asset_ver|escape}">
 
-<h1>{trans("Vendor Devices (OUI)")}</h1>
+<h1 class="vd-title">{trans("Vendor Devices (OUI)")}</h1>
 
-<div style="margin-bottom:1.2em;padding:0.8em 1em;background:#f7f7f7;border:1px solid #ddd;border-radius:4px;">
-    <div style="font-weight:600;margin-bottom:0.5em;">{trans("OUI flagged for replacement")}</div>
+<div class="vd-box">
+    <h2>{trans("OUI flagged for replacement")}</h2>
 
     {if $vendordevices_replace_entries|@count}
-    <table style="width:100%;border-collapse:collapse;margin-bottom:0.7em;font-size:0.92em;">
+    <div class="vd-tbl-wrap">
+    <table class="vd-tbl">
         <thead>
             <tr>
-                <th style="text-align:left;padding:3px 6px;">{trans("OUI")}</th>
-                <th style="text-align:left;padding:3px 6px;">{trans("Vendor")}</th>
-                <th style="text-align:left;padding:3px 6px;">{trans("Note")}</th>
-                <th style="text-align:left;padding:3px 6px;">{trans("Source")}</th>
-                <th style="padding:3px 6px;"></th>
+                <th>{trans("OUI")}</th>
+                <th>{trans("Vendor")}</th>
+                <th>{trans("Note")}</th>
+                <th>{trans("Source")}</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
         {foreach from=$vendordevices_replace_entries item=entry}
             <tr>
-                <td style="padding:3px 6px;font-family:monospace;">{$entry.oui|escape}</td>
-                <td style="padding:3px 6px;">{$entry.vendor|escape}</td>
-                <td style="padding:3px 6px;color:#666;">{if $entry.note}{$entry.note|escape}{else}&mdash;{/if}</td>
-                <td style="padding:3px 6px;color:#888;font-size:0.88em;">
-                    {if $entry.source == 'db'}{trans("managed")}{else}{trans("legacy config")}{/if}
-                </td>
-                <td style="padding:3px 6px;text-align:right;">
+                <td class="vd-mono">{$entry.oui|escape}</td>
+                <td>{$entry.vendor|escape}</td>
+                <td>{if $entry.note}{$entry.note|escape}{else}<span class="vd-muted">&mdash;</span>{/if}</td>
+                <td><span class="vd-badge">{if $entry.source == 'db'}{trans("managed")}{else}{trans("legacy config")}{/if}</span></td>
+                <td class="n">
                     {if $entry.source == 'db'}
-                    <form method="post" action="?m=vendordevices" style="display:inline;"
+                    <form method="post" action="?m=vendordevices" class="vd-inline-form"
                         onsubmit="return confirm('{trans("Remove this OUI from the replacement list?")}');">
                         <input type="hidden" name="vendordevices_action" value="remove_replace_oui">
                         <input type="hidden" name="vendordevices_csrf" value="{$vendordevices_csrf.remove|escape}">
                         <input type="hidden" name="oui" value="{$entry.oui|escape}">
-                        <button type="submit" class="btn btn-sm" style="color:#a94442;">{trans("Remove")}</button>
+                        <button type="submit" class="vd-btn vd-btn-danger">{trans("Remove")}</button>
                     </form>
                     {else}
-                    <span style="color:#aaa;font-size:0.85em;" title="{trans("Edit vendordevices.replace_oui in lms.ini to change this entry")}">
-                        {trans("read-only")}
-                    </span>
+                    <span class="vd-muted" title="{trans("Edit vendordevices.replace_oui in lms.ini to change this entry")}">{trans("read-only")}</span>
                     {/if}
                 </td>
             </tr>
         {/foreach}
         </tbody>
     </table>
+    </div>
     {else}
-    <p style="color:#888;margin:0 0 0.7em;">{trans("No OUIs flagged for replacement yet.")}</p>
+    <p class="vd-muted">{trans("No OUIs flagged for replacement yet.")}</p>
     {/if}
 
-    <form method="post" action="?m=vendordevices" style="display:flex;align-items:center;gap:0.5em;flex-wrap:wrap;">
+    <form method="post" action="?m=vendordevices" class="vd-form-add">
         <input type="hidden" name="vendordevices_action" value="add_replace_oui">
         <input type="hidden" name="vendordevices_csrf" value="{$vendordevices_csrf.add|escape}">
-        <label for="add-oui" style="font-weight:600;">{trans("Add OUI")}:</label>
-        <input type="text" id="add-oui" name="oui" placeholder="AA:BB:CC" maxlength="17" required
-            style="padding:0.3em 0.5em;border:1px solid #ccc;border-radius:4px;width:130px;font-family:monospace;">
-        <input type="text" name="note" placeholder="{trans("Note (optional)")}"
-            style="padding:0.3em 0.5em;border:1px solid #ccc;border-radius:4px;flex:1;min-width:200px;">
-        <button type="submit" class="btn btn-sm btn-primary">{trans("Add")}</button>
+        <label for="add-oui">{trans("Add OUI")}:</label>
+        <input type="text" id="add-oui" class="vd-oui" name="oui" placeholder="AA:BB:CC" maxlength="17" required>
+        <input type="text" class="vd-note" name="note" placeholder="{trans("Note (optional)")}">
+        <button type="submit" class="vd-btn vd-btn-primary">{trans("Add")}</button>
     </form>
 </div>
 
-<div style="margin-bottom:0.8em;display:flex;align-items:center;gap:0.6em;">
-    <label for="vendor-search" style="font-weight:600;">{trans("Search vendor")}:</label>
-    <input type="text" id="vendor-search" placeholder="{trans("Search vendor")}..."
-        style="padding:0.35em 0.6em;border:1px solid #ccc;border-radius:4px;min-width:260px;">
-    <span id="vendor-count" style="color:#888;font-size:0.9em;"></span>
+<div class="vd-box">
+<div class="vd-search">
+    <label for="vendor-search"><strong>{trans("Search vendor")}:</strong></label>
+    <input type="text" id="vendor-search" placeholder="{trans("Search vendor")}...">
+    <span id="vendor-count" class="vd-muted"></span>
 </div>
 
-<table class="lmsbox" style="width:100%;border-collapse:collapse;" id="vendor-table">
+<div class="vd-tbl-wrap">
+<table class="vd-tbl" id="vendor-table">
     <thead>
         <tr>
-            <th style="width:3em;text-align:center;padding:6px 4px;">{trans("No.")}</th>
-            <th style="text-align:left;padding:6px 8px;">{trans("Vendor")}</th>
-            <th style="text-align:center;padding:6px 8px;">{trans("OUI count")}</th>
-            <th style="text-align:right;padding:6px 8px;">{trans("Device count")}</th>
+            <th class="lp">{trans("No.")}</th>
+            <th>{trans("Vendor")}</th>
+            <th class="c">{trans("OUI count")}</th>
+            <th class="n">{trans("Device count")}</th>
         </tr>
     </thead>
     <tbody>
@@ -85,35 +83,33 @@
         <tr class="vendor-group{if $g.is_replace} vendor-replace{/if}"
             data-vendor="{$g.vendor|escape}"
             data-idx="{$gidx}"
-            style="cursor:pointer;{if $g.is_replace}background:#fff3cd;{/if}font-weight:bold;border-top:2px solid #c8bfaf;"
             onclick="toggleOui({$gidx})">
-            <td style="text-align:center;padding:6px 4px;color:#666;">{$g.lp|intval}</td>
-            <td style="padding:6px 8px;">
-                {if $g.is_replace}<span style="color:#856404;" title="{trans("Flagged for replacement")}">&#9888;</span> {/if}
+            <td class="lp">{$g.lp|intval}</td>
+            <td>
+                {if $g.is_replace}<span class="vd-warn" title="{trans("Flagged for replacement")}">&#9888;</span> {/if}
                 {$g.vendor|escape}
             </td>
-            <td style="text-align:center;padding:6px 8px;color:#555;">
-                <span id="icon-{$gidx}" style="font-size:0.75em;">&#9658;</span>
+            <td class="c">
+                <span id="icon-{$gidx}" class="vd-arrow">&#9658;</span>
                 {$g.ouis|@count}
             </td>
-            <td style="text-align:right;padding:6px 8px;">
+            <td class="n">
                 {$g.total|intval}
                 {if $g.is_replace && $g.replace > 0}
-                    <span style="color:#856404;font-size:0.82em;margin-left:4px;">(&#9888;&nbsp;{$g.replace|intval})</span>
+                    <span class="vd-badge warn" title="{trans("Flagged for replacement")}">&#9888;&nbsp;{$g.replace|intval}</span>
                 {/if}
             </td>
         </tr>
         {foreach from=$g.ouis item=oui}
-        <tr class="oui-child oui-children-{$gidx}"
-            style="display:none;{if $oui.is_replace}background:#fffae8;{/if}">
-            <td style="padding:3px 4px;"></td>
-            <td style="padding:3px 8px;color:#666;font-size:0.9em;font-weight:normal;">
+        <tr class="oui-child oui-children-{$gidx}{if $oui.is_replace} oui-replace{/if}" style="display:none;">
+            <td></td>
+            <td>
                 &nbsp;&nbsp;&nbsp;&#x2514;
-                {if $oui.is_replace}<span style="color:#856404;" title="{trans("Flagged for replacement")}">&#9888;</span>{/if}
-                <span style="font-family:monospace;">{$oui.oui|escape}</span>
+                {if $oui.is_replace}<span class="vd-warn" title="{trans("Flagged for replacement")}">&#9888;</span>{/if}
+                <span class="vd-mono">{$oui.oui|escape}</span>
             </td>
-            <td style="padding:3px 8px;"></td>
-            <td style="text-align:right;padding:3px 8px;font-weight:normal;">
+            <td></td>
+            <td class="n">
                 <a href="?m=vendordevices&amp;oui={$oui.oui|escape}" onclick="event.stopPropagation();">{$oui.device_count|intval}</a>
             </td>
         </tr>
@@ -121,18 +117,18 @@
     {/foreach}
     </tbody>
     <tfoot>
-        <tr style="font-weight:bold;border-top:2px solid #c8bfaf;">
-            <td colspan="3" style="padding:5px 8px;text-align:right;">{trans("Total")}:</td>
-            <td style="text-align:right;padding:5px 8px;">{$vendordevices_total|intval}</td>
+        <tr>
+            <td colspan="3" class="n">{trans("Total")}:</td>
+            <td class="n">{$vendordevices_total|intval}</td>
         </tr>
     </tfoot>
 </table>
+</div>
 
 {if $vendordevices_has_replace}
-<p style="margin-top:0.5em;color:#856404;font-size:0.88em;">
-    &#9888; {trans("OUI flagged for replacement — device replacement recommended")}
-</p>
+<p class="vd-muted"><span class="vd-warn">&#9888;</span> {trans("OUI flagged for replacement — device replacement recommended")}</p>
 {/if}
+</div>
 
 <script>
 function toggleOui(idx) {

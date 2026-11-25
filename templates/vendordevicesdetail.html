@@ -2,27 +2,28 @@
 {block name=title}::: LMS :{$layout.pagetitle|striphtml} :::{/block}
 
 {block name=module_content}
+<link rel="stylesheet" href="plugins/LMSVendorDevicesPlugin/templates/vendordevices.css?v={$vendordevices_asset_ver|escape}">
 
-<p style="margin-bottom:0.7em;">
-    <a href="?m=vendordevices">&larr; {trans("Back to OUI list")}</a>
-</p>
+<a class="vd-back" href="?m=vendordevices">&larr; {trans("Back to OUI list")}</a>
 
-<h1>{trans("Devices for OUI")} {$vendordevices_current_oui|escape} &mdash; {$vendordevices_current_vendor|escape}</h1>
+<h1 class="vd-title">{trans("Devices for OUI")} <span class="vd-mono">{$vendordevices_current_oui|escape}</span> &mdash; {$vendordevices_current_vendor|escape}</h1>
 
 {if $vendordevices_is_replace}
-<div style="margin-bottom:1em;padding:0.7em 1em;background:#fff3cd;border:1px solid #ffc107;border-radius:4px;color:#856404;">
-    &#9888; {trans("OUI flagged for replacement — device replacement recommended")}
+<div class="vd-alert">
+    <span class="ic">&#9888;</span>
+    <span>{trans("OUI flagged for replacement — device replacement recommended")}</span>
 </div>
 {/if}
 
-<table id="vendordevices-datatable" class="lmsbox lms-ui-datatable"
+<div class="vd-box">
+<table id="vendordevices-datatable" class="vd-tbl lms-ui-datatable"
     data-page-length="50"
     data-order='[[1,"asc"]]'
     data-empty-table-message="{trans("No nodes found for this OUI.")}"
     style="width:100%;display:none;">
     <thead>
         <tr>
-            <th style="width:3em;text-align:center;">{trans("No.")}</th>
+            <th class="lp">{trans("No.")}</th>
             <th>{trans("Customer")}</th>
             <th>{trans("Node")}</th>
             <th>{trans("MAC address")}</th>
@@ -33,52 +34,50 @@
     </thead>
     <tbody>
         {foreach from=$vendordevices_rows item=row}
-        {if $row.customer_deleted}
-            {assign var=_row_bg value="#f5f5f5"}
+        {if $row.customer_deleted || $row.customer_status == 4}
+            {assign var=_row_cls value="vd-st-muted"}
         {elseif $row.customer_status == 5}
-            {assign var=_row_bg value="#fde8e8"}
-        {elseif $row.customer_status == 4}
-            {assign var=_row_bg value="#f0f0f0"}
+            {assign var=_row_cls value="vd-st-error"}
         {elseif $row.customer_status == 2}
-            {assign var=_row_bg value="#fff8e1"}
+            {assign var=_row_cls value="vd-st-warn"}
         {else}
-            {assign var=_row_bg value=""}
+            {assign var=_row_cls value=""}
         {/if}
-        <tr{if $_row_bg} style="background:{$_row_bg};"{/if}>
-            <td style="text-align:center;color:#999;">{$row.lp|intval}</td>
+        <tr{if $_row_cls} class="{$_row_cls}"{/if}>
+            <td class="lp">{$row.lp|intval}</td>
             <td>
-                <a href="?m=customerinfo&id={$row.customerid|intval}"
-                   {if $row.customer_deleted}style="color:#999;text-decoration:line-through;"{/if}>
+                <a href="?m=customerinfo&id={$row.customerid|intval}"{if $row.customer_deleted} class="vd-strike"{/if}>
                     {$row.customername|escape}
                 </a>
                 {if $row.customer_deleted}
-                    <span style="font-size:0.8em;color:#999;margin-left:4px;">({trans("archived")})</span>
+                    <span class="vd-muted">({trans("archived")})</span>
                 {/if}
             </td>
             <td><a href="?m=nodeinfo&id={$row.nodeid|intval}">{$row.nodename|escape}</a></td>
-            <td><code>{$row.mac|escape}</code></td>
-            <td>{if $row.nodeip}{$row.nodeip|escape}{else}&mdash;{/if}</td>
-            <td class="nobr">{if $row.lastonline}{$row.lastonline|date_format:"%Y-%m-%d %H:%M"|escape}{else}&mdash;{/if}</td>
+            <td><code class="vd-mono">{$row.mac|escape}</code></td>
+            <td>{if $row.nodeip}{$row.nodeip|escape}{else}<span class="vd-muted">&mdash;</span>{/if}</td>
+            <td class="nobr">{if $row.lastonline}{$row.lastonline|date_format:"%Y-%m-%d %H:%M"|escape}{else}<span class="vd-muted">&mdash;</span>{/if}</td>
             <td>
                 {if $row.customer_deleted}
-                    <span style="color:#888;">{trans("archived")}</span>
+                    <span class="vd-badge">{trans("archived")}</span>
                 {elseif $row.customer_status == 3}
-                    <span style="color:#155724;">{$_CSTATUSES[3].singularlabel|escape}</span>
+                    <span class="vd-badge ok">{$_CSTATUSES[3].singularlabel|escape}</span>
                 {elseif $row.customer_status == 5}
-                    <span style="color:#721c24;font-weight:600;">{$_CSTATUSES[5].singularlabel|escape}</span>
+                    <span class="vd-badge bad">{$_CSTATUSES[5].singularlabel|escape}</span>
                 {elseif $row.customer_status == 4}
-                    <span style="color:#555;">{$_CSTATUSES[4].singularlabel|escape}</span>
+                    <span class="vd-badge">{$_CSTATUSES[4].singularlabel|escape}</span>
                 {elseif $row.customer_status == 2}
-                    <span style="color:#856404;">{$_CSTATUSES[2].singularlabel|escape}</span>
+                    <span class="vd-badge warn">{$_CSTATUSES[2].singularlabel|escape}</span>
                 {elseif $row.customer_status == 1}
-                    <span style="color:#004085;">{$_CSTATUSES[1].singularlabel|escape}</span>
+                    <span class="vd-badge">{$_CSTATUSES[1].singularlabel|escape}</span>
                 {else}
-                    <span style="color:#555;">{$row.customer_status|intval}</span>
+                    <span class="vd-badge">{$row.customer_status|intval}</span>
                 {/if}
             </td>
         </tr>
         {/foreach}
     </tbody>
 </table>
+</div>
 
 {/block}

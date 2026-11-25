@@ -32,6 +32,8 @@ if (!$global_allow && !$allow) {
 
 $DB = $LMS->DB;
 
+$vendordevices_asset_ver = (int) @filemtime(__DIR__ . '/../templates/vendordevices.css');
+
 // ---- CSRF (token HMAC powiązany z sesją i akcją) ----
 if (empty($_SESSION['vendordevices_csrf_key'])) {
     $_SESSION['vendordevices_csrf_key'] = bin2hex(random_bytes(32));
@@ -107,6 +109,7 @@ if (isset($_GET['oui'])) {
 
     $SMARTY->assign('vendordevices_rows', $rows);
     $SMARTY->assign('vendordevices_current_oui', $oui);
+    $SMARTY->assign('vendordevices_asset_ver', $vendordevices_asset_ver);
     $SMARTY->assign('vendordevices_current_vendor', $vendor);
     $SMARTY->assign('vendordevices_is_replace', $is_replace);
     $SMARTY->display('vendordevicesdetail.html');
@@ -173,6 +176,7 @@ unset($entry);
 
 $SMARTY->assign('vendordevices_grouped', array_values($grouped));
 $SMARTY->assign('vendordevices_total', $total);
+$SMARTY->assign('vendordevices_asset_ver', $vendordevices_asset_ver);
 $SMARTY->assign('vendordevices_csrf', array(
     'add'    => $vendordevices_csrf_token('add_replace_oui'),
     'remove' => $vendordevices_csrf_token('remove_replace_oui'),
