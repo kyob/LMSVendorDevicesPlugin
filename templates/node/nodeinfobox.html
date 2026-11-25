@@ -1,0 +1,23 @@
+{block name="nodeinfobox-leftcolumn" append}
+{if !empty($nodeinfo.vendordevices_match)}
+<tr>
+    <td>{icon name="warning" class="fa-fw"}</td>
+    <td>{trans("Stan urządzenia")}</td>
+    <td>
+        <span style="
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffc107;
+            border-radius: 3px;
+            padding: 2px 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+        ">{trans("Urządzenie podatne — zalecana wymiana")}</span>
+        <span style="display:block; margin-top:3px; color:#777; font-size:0.85em;">
+            {trans("Model tego producenta nie jest zalecany do dalszej eksploatacji.")}
+        </span>
+    </td>
+</tr>
+{/if}
+{/block}
