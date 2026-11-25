@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.2] - 2026-11-25
+
+### Naprawiono
+- Pasek DataTables (`.top`/`.bottom`): szare tło i ramka alfa-calm zamiast beżu i czarnej ramki LMS.
+
 ## [1.1.1] - 2026-11-25
 
 ### Naprawiono
