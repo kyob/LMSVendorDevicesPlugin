@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.4] - 2026-11-26
+
+### Zmieniono
+- Krótsza nazwa w menu: „Producenci (OUI)”.
+
+### Naprawiono
+- Brakujące polskie tłumaczenia (lista OUI do wymiany, formularz, odznaki).
+
 ## [1.1.3] - 2026-11-25
 
 ### Naprawiono

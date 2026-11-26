@@ -17,7 +17,7 @@ class VendorDevicesHandler
     public function menuVendorDevices(array $hook_data = array())
     {
         $hook_data['nodes']['submenu'][] = array(
-            'name' => trans('Vendor Devices (OUI)'),
+            'name' => trans('Vendors (OUI)'),
             'link' => '?m=vendordevices',
             'tip'  => trans('List of nodes by MAC vendor prefix (OUI)'),
             'prio' => 200,
